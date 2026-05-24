@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Página 214 - Gestión de residuos</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#eef6fb;
+margin:0;
+color:#1f2937;
+}
+
+header{
+background:#166534;
+color:white;
+padding:26px;
+text-align:center;
+}
+
+main{
+max-width:1150px;
+margin:auto;
+padding:24px;
+}
+
+.card{
+background:white;
+border-radius:18px;
+padding:22px;
+margin-bottom:22px;
+box-shadow:0 4px 14px #0001;
+border-left:9px solid #57cc99;
+}
+
+.card.orange{border-left-color:#f59e0b;}
+.card.blue{border-left-color:#3b82f6;}
+.card.red{border-left-color:#ef4444;}
+
+h2{
+margin-top:0;
+color:#17456b;
+}
+
+input,select,textarea{
+width:100%;
+box-sizing:border-box;
+padding:11px;
+border:1px solid #cbd5e1;
+border-radius:10px;
+margin:8px 0 12px;
+font-size:15px;
+}
+
+textarea{
+min-height:85px;
+}
+
+button{
+background:#2563eb;
+color:white;
+border:0;
+border-radius:10px;
+padding:10px 16px;
+font-weight:700;
+cursor:pointer;
+margin:5px 5px 8px 0;
+}
+
+.hidden{
+display:none;
+background:#eef6ff;
+border-radius:12px;
+padding:12px;
+margin-top:8px;
+}
+
+.ok{
+color:#15803d;
+font-weight:700;
+}
+
+.bad{
+color:#b91c1c;
+font-weight:700;
+}
+
+pre{
+white-space:pre-wrap;
+background:#f8fafc;
+border-radius:12px;
+padding:14px;
+}
+
+.score{
+font-size:22px;
+font-weight:800;
+color:#17456b;
+}
+
+</style>
+
+<script>
+
+let score=0;
+let total=0;
+let done={};
+
+function norm(s){
+return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+}
+
+function show(id){
+document.getElementById(id).style.display='block';
+}
+
+function checkText(id,answers,fb){
+
+if(done[id]) return;
+
+total++;
+
+const val=norm(document.getElementById(id).value);
+
+let ok=answers.some(a=>val.includes(norm(a)));
+
+const out=document.getElementById(fb);
+
+if(ok){
+score++;
+out.innerHTML='✅ Correcto';
+out.className='hidden ok';
+}else{
+out.innerHTML='❌ Revisa las palabras importantes.';
+out.className='hidden bad';
+}
+
+out.style.display='block';
+done[id]=true;
+updateScore();
+}
+
+function checkSelect(id,answer,fb){
+
+if(done[id]) return;
+
+total++;
+
+const val=document.getElementById(id).value;
+
+const out=document.getElementById(fb);
+
+if(val===answer){
+score++;
+out.innerHTML='✅ Correcto';
+out.className='hidden ok';
+}else{
+out.innerHTML='❌ Revisa.';
+out.className='hidden bad';
+}
+
+out.style.display='block';
+done[id]=true;
+updateScore();
+}
+
+function updateScore(){
+document.getElementById('score').innerText=score+' / '+total;
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>♻️ Página 214 - Gestión de residuos</h1>
+<p>Comprende el recorrido de los residuos y cómo se gestionan.</p>
+</header>
+
+<main>
+
+<div class="card blue">
+
+<h2>1️⃣ Infografía central</h2>
+
+<pre>
+GESTIÓN DE RESIDUOS
+
+🗑️ separación
+🚛 transporte
+🏭 tratamiento
+♻️ reciclaje
+</pre>
+
+</div>
+
+<div class="card">
+
+<h2>2️⃣ Ordena los pasos</h2>
+
+<p>Escribe el orden correcto:</p>
+
+<textarea id="q1" placeholder="Ejemplo: 1..., 2..., 3..."></textarea>
+
+<button onclick="checkText('q1',['preseleccion','contenedores','transporte','tratamiento'],'f1')">
+COMPROBAR
+</button>
+
+<button onclick="show('r1')">
+MOSTRAR ORDEN
+</button>
+
+<div id="f1" class="hidden"></div>
+
+<div id="r1" class="hidden">
+✅ 1. Preselección → 2. Contenedores → 3. Transporte → 4. Centro de tratamiento
+</div>
+
+</div>
+
+<div class="card orange">
+
+<h2>3️⃣ Esquema semivacío</h2>
+
+<p>La preselección en origen consiste en depositar residuos en bolsas __________.</p>
+
+<input id="q2">
+
+<button onclick="checkText('q2',['adecuadas'],'f2')">
+COMPROBAR
+</button>
+
+<button onclick="show('r2')">
+MOSTRAR
+</button>
+
+<div id="f2" class="hidden"></div>
+
+<div id="r2" class="hidden">
+✅ adecuadas
+</div>
+
+<hr>
+
+<p>Los residuos especiales pueden llevarse a un punto __________.</p>
+
+<input id="q3">
+
+<button onclick="checkText('q3',['limpio'],'f3')">
+COMPROBAR
+</button>
+
+<button onclick="show('r3')">
+MOSTRAR
+</button>
+
+<div id="f3" class="hidden"></div>
+
+<div id="r3" class="hidden">
+✅ limpio
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>4️⃣ Relaciona conceptos</h2>
+
+<p>Punto limpio →</p>
+
+<select id="s1">
+<option>Selecciona...</option>
+<option>Residuos especiales</option>
+<option>Comida</option>
+<option>Árboles</option>
+</select>
+
+<button onclick="checkSelect('s1','Residuos especiales','fs1')">
+COMPROBAR
+</button>
+
+<div id="fs1" class="hidden"></div>
+
+<hr>
+
+<p>Centro de tratamiento →</p>
+
+<select id="s2">
+<option>Selecciona...</option>
+<option>Clasificar y reciclar residuos</option>
+<option>Vender ropa</option>
+<option>Crear contaminación</option>
+</select>
+
+<button onclick="checkSelect('s2','Clasificar y reciclar residuos','fs2')">
+COMPROBAR
+</button>
+
+<div id="fs2" class="hidden"></div>
+
+</div>
+
+<div class="card blue">
+
+<h2>5️⃣ Interpreta contenedores</h2>
+
+<p>¿Dónde tirarías una pila?</p>
+
+<textarea id="q4"></textarea>
+
+<button onclick="checkText('q4',['punto limpio','contenedor especial'],'f4')">
+COMPROBAR
+</button>
+
+<button onclick="show('r4')">
+MOSTRAR RESPUESTA
+</button>
+
+<div id="f4" class="hidden"></div>
+
+<div id="r4" class="hidden">
+✅ En un punto limpio o contenedor especial para pilas.
+</div>
+
+<hr>
+
+<p>¿En qué contenedor va el papel?</p>
+
+<select id="s3">
+<option>Selecciona...</option>
+<option>Azul</option>
+<option>Verde</option>
+<option>Amarillo</option>
+</select>
+
+<button onclick="checkSelect('s3','Azul','fs3')">
+COMPROBAR
+</button>
+
+<div id="fs3" class="hidden"></div>
+
+</div>
+
+<div class="card red">
+
+<h2>6️⃣ Detecta el error</h2>
+
+<p>“Todos los residuos pueden tirarse al mismo contenedor.”</p>
+
+<textarea id="q5"></textarea>
+
+<button onclick="checkText('q5',['separar','contenedores','clasificar'],'f5')">
+COMPROBAR
+</button>
+
+<button onclick="show('r5')">
+MOSTRAR CORRECCIÓN
+</button>
+
+<div id="f5" class="hidden"></div>
+
+<div id="r5" class="hidden">
+❌ Error: los residuos deben separarse en distintos contenedores.
+</div>
+
+</div>
+
+<div class="card orange">
+
+<h2>7️⃣ Clasificación real</h2>
+
+<p>Pinturas →</p>
+
+<select id="s4">
+<option>Selecciona...</option>
+<option>Punto limpio</option>
+<option>Contenedor azul</option>
+<option>Vidrio</option>
+</select>
+
+<button onclick="checkSelect('s4','Punto limpio','fs4')">
+COMPROBAR
+</button>
+
+<div id="fs4" class="hidden"></div>
+
+<hr>
+
+<p>Vidrio →</p>
+
+<select id="s5">
+<option>Selecciona...</option>
+<option>Verde</option>
+<option>Azul</option>
+<option>Amarillo</option>
+</select>
+
+<button onclick="checkSelect('s5','Verde','fs5')">
+COMPROBAR
+</button>
+
+<div id="fs5" class="hidden"></div>
+
+<hr>
+
+<p>Envases ligeros →</p>
+
+<select id="s6">
+<option>Selecciona...</option>
+<option>Amarillo</option>
+<option>Azul</option>
+<option>Marrón</option>
+</select>
+
+<button onclick="checkSelect('s6','Amarillo','fs6')">
+COMPROBAR
+</button>
+
+<div id="fs6" class="hidden"></div>
+
+</div>
+
+<div class="card">
+
+<h2>8️⃣ Causa → consecuencia</h2>
+
+<p>No separar residuos →</p>
+
+<select id="s7">
+<option>Selecciona...</option>
+<option>Más contaminación</option>
+<option>Reciclaje más fácil</option>
+<option>Menos basura</option>
+</select>
+
+<button onclick="checkSelect('s7','Más contaminación','fs7')">
+COMPROBAR
+</button>
+
+<div id="fs7" class="hidden"></div>
+
+</div>
+
+<div class="card blue">
+
+<h2>9️⃣ El viaje de la basura</h2>
+
+<p>Explica el recorrido de una botella de plástico desde tu casa.</p>
+
+<textarea id="q6"></textarea>
+
+<button onclick="checkText('q6',['contenedor','camion','tratamiento','reciclaje'],'f6')">
+COMPROBAR
+</button>
+
+<button onclick="show('r6')">
+MOSTRAR IDEA
+</button>
+
+<div id="f6" class="hidden"></div>
+
+<div id="r6" class="hidden">
+💡 Contenedor amarillo → camión → centro de tratamiento → reciclaje.
+</div>
+
+</div>
+
+<div class="card red">
+
+<h2>🔟 Examen final con puntuación</h2>
+
+<p>1. ¿Qué es la preselección en origen?</p>
+
+<textarea id="e1"></textarea>
+
+<button onclick="checkText('e1',['separar','bolsas','residuos'],'fe1')">
+COMPROBAR
+</button>
+
+<div id="fe1" class="hidden"></div>
+
+<hr>
+
+<p>2. ¿Qué es un punto limpio?</p>
+
+<textarea id="e2"></textarea>
+
+<button onclick="checkText('e2',['residuos especiales','peligrosos'],'fe2')">
+COMPROBAR
+</button>
+
+<div id="fe2" class="hidden"></div>
+
+<hr>
+
+<p>3. Ordena el proceso de gestión de residuos.</p>
+
+<textarea id="e3"></textarea>
+
+<button onclick="checkText('e3',['preseleccion','contenedores','transporte','tratamiento'],'fe3')">
+COMPROBAR
+</button>
+
+<div id="fe3" class="hidden"></div>
+
+<hr>
+
+<p>4. ¿Por qué es importante reciclar?</p>
+
+<textarea id="e4"></textarea>
+
+<button onclick="checkText('e4',['menos contaminacion','medioambiente','residuos'],'fe4')">
+COMPROBAR
+</button>
+
+<div id="fe4" class="hidden"></div>
+
+<hr>
+
+<p class="score">
+Puntuación: <span id="score">0 / 0</span>
+</p>
+
+</div>
+
+</main>
+
+</body>
+</html>
